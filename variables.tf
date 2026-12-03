@@ -4,6 +4,7 @@ variable "region" {
   description = "The region where the resources will be created"
 }
 
+# tflint-ignore: terraform_unused_declarations
 variable "project_name" {
   description = "Prefix and name"
   type        = string

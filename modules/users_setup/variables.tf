@@ -22,6 +22,7 @@ variable "group_name" {
   default     = null
 }
 
+# tflint-ignore: terraform_unused_declarations
 variable "group_policy_arns" {
   description = "List of IAM policy ARNs to attach to the group."
   type        = list(string)
