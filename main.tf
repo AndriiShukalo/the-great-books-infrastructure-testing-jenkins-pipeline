@@ -1,4 +1,5 @@
 terraform {
+  required_version = ">= 1.3.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -12,5 +13,27 @@ provider "aws" {
   region  = var.region
   profile = var.profile
 }
+
+module "users_setup" {
+  source = "./modules/users_setup"
+
+  group_name = "developers"
+  group_policy_arns = [
+    "arn:aws:iam::aws:policy/ReadOnlyAccess",
+  ]
+
+  tags = {
+    ManagedBy = "terraform"
+  }
+
+  users = {
+    dmytro = { name = "Dmytro" }
+    andrii = { name = "Andrii" }
+    bohdan = { name = "Bohdan" }
+    anna   = { name = "Anna" }
+    vasyl  = { name = "Vasyl" }
+  }
+}
+
 
 
