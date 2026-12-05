@@ -22,3 +22,13 @@ output "consul_private_ip" {
   description = "Private IP address of the Consul instance"
   value       = module.ec2_consul.private_ip
 }
+
+output "cloudfront_domain_name" {
+  description = "CloudFront distribution domain name"
+  value       = module.cloudfront.domain_name
+}
+
+output "https_url" {
+  description = "HTTPS endpoint URL for the application via CloudFront"
+  value       = "https://${module.cloudfront.domain_name}"
+}
