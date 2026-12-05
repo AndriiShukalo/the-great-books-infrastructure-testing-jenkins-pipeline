@@ -5,17 +5,22 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 3.0"
     }
-
   }
 }
 
 provider "aws" {
-  region  = var.region
-  profile = var.profile
+  region = var.region
+
+  default_tags {
+    tags = {
+      Environment = "global"
+      ManagedBy   = "Terraform"
+    }
+  }
 }
 
 module "users_setup" {
-  source = "./modules/users_setup"
+  source = "../../modules/users_setup"
 
   group_name = "developers"
   group_policy_arns = [
@@ -34,6 +39,3 @@ module "users_setup" {
     vasyl  = { name = "Vasyl" }
   }
 }
-
-
-
