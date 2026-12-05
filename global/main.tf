@@ -20,12 +20,13 @@ provider "aws" {
 }
 
 module "users_setup" {
-  source = "../../modules/users_setup"
+  source = "../modules/users_setup"
 
   group_name = "developers"
-  group_policy_arns = [
-    "arn:aws:iam::aws:policy/ReadOnlyAccess",
-  ]
+  # Unused: permissions are currently handled via inline policy in modules/users_setup
+  # group_policy_arns = [
+  #   "arn:aws:iam::aws:policy/ReadOnlyAccess",
+  # ]
 
   tags = {
     ManagedBy = "terraform"
