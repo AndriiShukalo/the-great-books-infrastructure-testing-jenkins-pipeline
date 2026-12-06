@@ -240,6 +240,19 @@ module "ec2_consul" {
   }
 }
 
+module "cloudfront" {
+  source = "../../modules/cloudfront"
+
+  origin_domain_name = module.ec2_nginx.public_dns
+  origin_id          = "${var.environment}-nginx-origin"
+  comment            = "${var.environment} CloudFront HTTPS distribution"
+
+  tags = {
+    Name        = "${var.environment}-cloudfront"
+    Environment = var.environment
+  }
+}
+
 resource "aws_route" "private_nat" {
   route_table_id         = module.vpc.private_route_table_id
   destination_cidr_block = "0.0.0.0/0"
