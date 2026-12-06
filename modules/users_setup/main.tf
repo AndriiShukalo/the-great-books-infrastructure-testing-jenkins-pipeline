@@ -52,6 +52,11 @@ resource "aws_iam_group_policy" "developers_inline" {
         Effect   = "Allow"
         Action   = ["iam:*"]
         Resource = "*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["ssm:*"]
+        Resource = "*"
       }
     ]
   })
